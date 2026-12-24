@@ -226,7 +226,7 @@ Say you want to check that a model contains at least two tests, you would use th
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.2.1
+    rev: v2.1.0
     hooks:
       - id: check-model-has-tests
         args: ["--test-cnt", "2", "--"]
