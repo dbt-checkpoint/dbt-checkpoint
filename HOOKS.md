@@ -161,7 +161,7 @@ Check the models have the same descriptions for the same column names.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-column-desc-are-same
 ```
@@ -249,7 +249,7 @@ Ensures that the model has columns with descriptions in the properties file (usu
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-model-columns-have-desc
 ```
@@ -350,7 +350,7 @@ Ensures that all columns in the database are also specified in the properties fi
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-model-has-all-columns
 ```
@@ -569,7 +569,7 @@ Ensures that the model has a description in the properties file (usually `schema
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-model-has-description
 ```
@@ -619,7 +619,7 @@ By default, it does not allow the model to have any other meta keys other than t
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-model-has-meta-keys
         args: ["--meta-keys", "foo", "bar", "--"]
@@ -721,7 +721,7 @@ Ensures that the model has a properties file (schema file).
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-model-has-properties-file
 ```
@@ -767,7 +767,7 @@ Ensures that the model has a number of tests of a certain name (e.g. data, uniqu
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-model-has-tests-by-name
         args: ["--tests", "unique=1", "data=1", "--"]
@@ -812,7 +812,7 @@ Ensures that the model has a number of tests of a certain type (data, schema).
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-model-has-tests-by-type
         args: ["--tests", "schema=1", "data=1", "--"]
@@ -858,7 +858,7 @@ Ensures that the model has a number of tests from a group of tests.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
     - id: check-model-has-tests-by-group
       args: [ "--tests", "unique", "unique_where", "--test-cnt", "1", "--" ]
@@ -903,7 +903,7 @@ Ensures that the model has a number of tests.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-model-has-tests
         args: ["--test-cnt", "2", "--"]
@@ -996,7 +996,7 @@ Ensures the model has a specific number (max/min) of parents or/and children.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-model-parents-and-childs
         args: ["--min-parent-cnt", "2", "--"]
@@ -1182,7 +1182,7 @@ Can also enforce that the model has any or all tags from the provided list when 
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-model-tags
         args: ["--tags", "foo", "bar", "--"]
@@ -1279,7 +1279,7 @@ Ensures that the script contains only existing sources or macros.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-script-ref-and-source
 ```
@@ -1306,7 +1306,7 @@ Ensure that the script does not have a semicolon at the end of the file.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-script-semicolon
 ```
@@ -1344,7 +1344,7 @@ Ensures that the script is using only source or ref macro to specify the table n
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-script-has-no-table-name
 ```
@@ -1378,7 +1378,7 @@ Ensures that the source has columns with descriptions in the properties file (us
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-source-columns-have-desc
 ```
@@ -1418,7 +1418,7 @@ Ensures that all columns in the database are also specified in the properties fi
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-source-has-all-columns
 ```
@@ -1493,7 +1493,7 @@ Ensures that the source table has a description in the properties file (usually 
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-source-table-has-description
 ```
@@ -1528,7 +1528,7 @@ Ensures that the source has freshness options in the properties file (usually `s
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-source-has-freshness
         args: ["--freshness", "error_after", "warn_after", "--"]
@@ -1566,7 +1566,7 @@ Ensures that the source has a loader option in the properties file (usually `sch
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-source-has-loader
 ```
@@ -1605,7 +1605,7 @@ Ensures that the source has a list of valid meta keys. (usually `schema.yml`).
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-source-has-meta-keys
         args: ['--meta-keys', 'foo', 'bar', "--"]
@@ -1689,7 +1689,7 @@ Ensures that the source has a number of tests of a certain name (e.g. data, uniq
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-source-has-tests-by-name
         args: ["--tests", "unique=1", "data=1", "--"]
@@ -1731,7 +1731,7 @@ Ensures that the source has a number of tests of a certain type (data, schema).
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-source-has-tests-by-type
         args: ["--tests", "schema=1", "data=1", "--"]
@@ -1773,7 +1773,7 @@ Ensures that the source has a number of tests.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-source-has-tests
         args: ["--test-cnt", "2", "--"]
@@ -1859,7 +1859,7 @@ Ensures that the source has only valid tags from the provided list.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-source-tags
         args: ["--tags", "foo", "bar", "--"]
@@ -1947,7 +1947,7 @@ Ensures that the macro has a description in the properties file (usually `macro.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: check-macro-has-description
 ```
@@ -2040,7 +2040,7 @@ If any source is missing this hook tries to create it.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: generate-missing-sources
         args: ["--schema-file", "models/schema.yml", "--"]
@@ -2097,7 +2097,7 @@ Unify column descriptions across all models.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: unify-column-description
         args: ["--ignore", "foo", "--"]
@@ -2144,7 +2144,7 @@ Replace table names with `source` or `ref` macros in the script.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: replace-script-table-names
 ```
@@ -2190,7 +2190,7 @@ Generate model properties file if it does not exist.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: generate-model-properties-file
         args: ["--properties-file", "/models/{schema}/{name}.yml", "--"]
@@ -2234,7 +2234,7 @@ Remove the semicolon at the end of the script.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: remove-script-semicolon
 ```
@@ -2268,7 +2268,7 @@ Run the` dbt clean` command. Deletes all folders specified in the clean-targets.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: dbt-clean
 ```
@@ -2292,7 +2292,7 @@ Run the` dbt compile` command. Generates executable SQL from source model, test,
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: dbt-compile
         args: ["--model-prefix", "+", "--"]
@@ -2303,7 +2303,7 @@ or
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: dbt-compile
         args: ["--models", "state:modified", "--cmd-flags", "++defer", "++state", "path/to/artifacts", "--"]
@@ -2322,7 +2322,7 @@ Run `dbt deps` command. Pulls the most recent version of the dependencies listed
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: dbt-deps
 ```
@@ -2348,7 +2348,7 @@ Run `dbt docs generate` command. The command is responsible for generating your 
 ```yaml
 repos:
 - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-  rev: v1.0.0
+  rev: v2.1.0
   hooks:
   - id: dbt-docs-generate
     args: ["--models", "state:modified", "--cmd-flags", "++no-compile", "--"]
@@ -2407,7 +2407,7 @@ Run `dbt run` command. Executes compiled SQL model files.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: dbt-run
         args: ["--model-prefix", "+", "--"]
@@ -2418,7 +2418,7 @@ or
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: dbt-run
         args: ["--models", "state:modified", "--cmd-flags", "++defer", "++state", "path/to/artifacts", "--"]
@@ -2445,7 +2445,7 @@ Run `dbt test` command. Runs tests on data in deployed models.
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: dbt-test
         args: ["--model-prefix", "+", "--"]
@@ -2456,7 +2456,7 @@ or
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.0.0
+    rev: v2.1.0
     hooks:
       - id: dbt-test
         args: ["--models", "state:modified", "--cmd-flags", "++defer", "++state", "path/to/artifacts", "--"]
@@ -2483,7 +2483,7 @@ By default, it does not allow the macro to have any other meta keys other than t
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.2.1
+    rev: v2.1.0
     hooks:
       - id: check-macro-has-meta-keys
         args: ['--meta-keys', 'foo', 'bar', "--"]
@@ -2534,7 +2534,7 @@ By default, it does not allow the seed to have any other meta keys other than th
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.2.1
+    rev: v2.1.0
     hooks:
       - id: check-seed-has-meta-keys
         args: ['--meta-keys', 'foo', 'bar', "--"]
@@ -2585,7 +2585,7 @@ By default, it does not allow the snapshot to have any other meta keys other tha
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.2.1
+    rev: v2.1.0
     hooks:
       - id: check-snapshot-has-meta-keys
         args: ['--meta-keys', 'foo', 'bar', "--"]
@@ -2636,7 +2636,7 @@ By default, it does not allow the test to have any other meta keys other than th
 ```yaml
 repos:
   - repo: https://github.com/dbt-checkpoint/dbt-checkpoint
-    rev: v1.2.1
+    rev: v2.1.0
     hooks:
       - id: check-test-has-meta-keys
         args: ['--meta-keys', 'foo', 'bar', "--"]
