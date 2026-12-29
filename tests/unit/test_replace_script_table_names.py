@@ -1,6 +1,10 @@
 import pytest
 
-from dbt_checkpoint.replace_script_table_names import get_source_from_name, main
+from dbt_checkpoint.replace_script_table_names import (
+    get_ref_from_name,
+    get_source_from_name,
+    main,
+)
 
 # Input, expected return value, expected output
 TESTS = (  # type: ignore
@@ -210,6 +214,68 @@ def test_replace_script_table_names_utf8_preserved(
     )
     assert ret == 0
     assert path.read_text(encoding="utf-8") == sql
+
+
+REF_MANIFEST = {
+    "nodes": {
+        "model.p.stg_users": {"name": "stg_users", "alias": "users"},
+        "model.p.finance__orders": {
+            "name": "finance__orders",
+            "alias": "orders",
+            "database": "PROD",
+            "schema": "finance",
+        },
+        "model.p.sales__orders": {
+            "name": "sales__orders",
+            "alias": "orders",
+            "database": "PROD",
+            "schema": "sales",
+        },
+        "model.p.dim.v1": {"name": "dim", "alias": "dim_v1", "version": 1},
+        "model.p.dim.vb": {"name": "dim", "alias": "dim_vb", "version": "b"},
+        "model.p.shared": {"name": "shared", "alias": "shared", "schema": "a"},
+        "model.q.shared": {"name": "shared", "alias": "shared", "schema": "b"},
+        "test.p.is_ok": {"name": "is_ok", "alias": "is_ok"},
+        "test.p.users": {"name": "users", "alias": "users"},
+        "seed.p.raw_countries": {"name": "raw_countries", "alias": "countries"},
+    }
+}
+
+
+@pytest.mark.parametrize(
+    ("tables", "expected"),
+    [
+        # ref() takes the name of the model, not its alias
+        ({"analytics.users"}, {"analytics.users": "{{ ref('stg_users') }}"}),
+        ({"countries"}, {"countries": "{{ ref('raw_countries') }}"}),
+        # models which share an alias are told apart by schema and database
+        (
+            {"finance.orders", "prod.sales.orders"},
+            {
+                "finance.orders": "{{ ref('finance__orders') }}",
+                "prod.sales.orders": "{{ ref('sales__orders') }}",
+            },
+        ),
+        # it is not known which of the models is used
+        ({"orders", "hr.orders", "dev.sales.orders"}, {}),
+        # versioned models
+        (
+            {"a.dim_v1", "a.dim_vb"},
+            {
+                "a.dim_v1": "{{ ref('dim', v=1) }}",
+                "a.dim_vb": "{{ ref('dim', v='b') }}",
+            },
+        ),
+        # both models have the same ref
+        ({"c.shared"}, {"c.shared": "{{ ref('shared') }}"}),
+        # tests cannot be used in ref()
+        ({"a.is_ok"}, {}),
+    ],
+)
+def test_get_ref_from_name(tables, expected):
+    remaining = tables - set(expected)
+    assert dict(get_ref_from_name(REF_MANIFEST, tables)) == expected
+    assert tables == remaining
 
 
 def test_get_source_from_name(manifest):

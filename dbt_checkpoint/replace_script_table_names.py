@@ -4,26 +4,48 @@ import os
 import re
 import time
 from pathlib import Path
-from typing import Any, Dict, Generator, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, Generator, List, Optional, Sequence, Set, Tuple
 
 from dbt_checkpoint.check_script_has_no_table_name import has_table_name
 from dbt_checkpoint.tracking import dbtCheckpointTracking
 from dbt_checkpoint.utils import JsonOpenError, add_default_args, get_dbt_manifest
 
+REFABLE_TYPES = ("model", "seed", "snapshot")
+
+
+def get_node_ref(node: Dict[str, Any]) -> str:
+    # ref() takes the name of a node, not its alias
+    if node.get("version"):
+        version = node.get("version")
+        version = version if isinstance(version, (int, float)) else f"'{version}'"
+        return "{{ ref('%s', v=%s) }}" % (node.get("name"), version)
+    return "{{ ref('%s') }}" % node.get("name")
+
+
+def is_in(node: Dict[str, Any], relation: Sequence[str]) -> bool:
+    """Check the node is in the `[database, schema]`, `[schema]` or `[]` relation."""
+    location = [str(node.get(key)).lower() for key in ("schema", "database")]
+    return all(a == b for a, b in zip(location, reversed(relation)))
+
 
 def get_ref_from_name(
     manifest: Dict[str, Any], tables: Set[str]
 ) -> Generator[Tuple[str, str], None, None]:
-    table_names = {table.split(".")[-1]: table for table in tables}
-    models = manifest.get("nodes", {})
-    for _, value in models.items():
-        # model name has to be unique
-        model_name = value.get("alias")
-        table = table_names.pop(model_name, None)
-        if table:
+    # Tables are named after the alias of a node, which does not have to be unique
+    nodes_by_alias: Dict[str, List[Dict[str, Any]]] = {}
+    for key, node in manifest.get("nodes", {}).items():
+        if key.split(".")[0] in REFABLE_TYPES:
+            nodes_by_alias.setdefault(node.get("alias"), []).append(node)
+    for table in list(tables):
+        *relation, alias = table.split(".")
+        nodes = nodes_by_alias.get(alias, [])
+        refs = {get_node_ref(node) for node in nodes}
+        if len(refs) > 1:
+            refs = {get_node_ref(node) for node in nodes if is_in(node, relation)}
+        # Do not guess when several nodes could have built the table
+        if len(refs) == 1:
             tables.remove(table)
-            model_ref = "{{ ref('%s') }}" % model_name
-            yield (table, model_ref)
+            yield (table, refs.pop())
 
 
 def get_source_from_name(
