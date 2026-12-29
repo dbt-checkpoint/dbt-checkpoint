@@ -335,6 +335,7 @@ MANIFEST = {
             "config": {"materialized": "incremental"},
         },
         "model.replaced_model": {
+            "name": "replaced_model",
             "alias": "replaced_model",
             "patch_path": "project://bb/replaced_model.yml",
             "path": "aa/bb/replaced_model.sql",
